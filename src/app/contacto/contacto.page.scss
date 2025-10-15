@@ -1,0 +1,117 @@
+/* Estilos para inicio.page.scss y about.page.scss */
+
+ion-button {
+  --background: linear-gradient(135deg, #8b9bc7 0%, #3b82f6 50%, #60a5fa 100%);
+  --background-activated: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+  --background-hover: linear-gradient(135deg, #2563eb 0%, #60a5fa 50%, #93c5fd 100%);
+  --border-radius: 25px;
+  --box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  
+  width: 15%;
+  max-width: 100%;
+  margin: 20px auto;
+  display: block;
+  
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+ion-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+ion-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+ion-button:hover {
+  transform: translateY(-3px);
+  --box-shadow: 0 12px 28px rgba(59, 130, 246, 0.6);
+}
+
+ion-button:active {
+  transform: translateY(-1px);
+  --box-shadow: 0 5px 15px rgba(59, 130, 246, 0.5);
+}
+
+/* Animación de pulso sutil */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.7);
+  }
+  100% {
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+  }
+}
+
+ion-button {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* Estilos adicionales para el contenido */
+ion-content {
+  --background: linear-gradient(135deg, #1c3133 0%, #1e6069 50%, #60b0b9 100%);
+}
+
+ion-header {
+  --background: transparent;
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #1b464f 0%, #3b669b 100%);
+  --color: white;
+}
+
+ion-title {
+  color: white;
+  font-weight: 700;
+  font-size: 22px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+p {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+}
+
+/* Estilo alternativo para variar (opcional) */
+.secondary-button {
+  --background: linear-gradient(135deg, #302132 0%, #674247 100%);
+  --background-activated: linear-gradient(135deg, #916794 0%, #6b373e 100%);
+  --background-hover: linear-gradient(135deg, #422a46 0%, #714a4f 100%); 
+  --box-shadow: 0 8px 20px rgba(240, 147, 251, 0.4);
+}
+
+/* Otro estilo alternativo (verde/azul) */
+.success-button {
+  --background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  --background-activated: linear-gradient(135deg, #0e8074 0%, #2dd768 100%);
+  --background-hover: linear-gradient(135deg, #14b39f 0%, #47ff8f 100%);
+  --box-shadow: 0 8px 20px rgba(17, 153, 142, 0.4);
+}
